@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Rei ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --pink-deep:   #d63f6b;
+      --pink-mid:    #ff6b95;
+      --pink-light:  #ffb3cb;
+      --pink-pale:   #fff0f5;
+      --white:       #ffffff;
+      --text-dark:   #3a2030;
+      --text-mid:    #6b4559;
+      --shadow:      rgba(214, 63, 107, 0.18);
+    }
+
+    /* ── Background ── */
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(145deg, #ffe4ef 0%, #ffd6e7 40%, #fff0f5 100%);
+      overflow: hidden;
+      font-family: 'Lato', sans-serif;
+    }
+
+    /* ── Floating petals ── */
+    .petal {
+      position: fixed;
+      top: -30px;
+      pointer-events: none;
+      animation: petalFall linear forwards;
+      z-index: 0;
+      user-select: none;
+    }
+
+    @keyframes petalFall {
+      0%   { transform: translateY(-30px) rotate(0deg);   opacity: 1; }
+      100% { transform: translateY(110vh) translateX(80px) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── Card ── */
+    .card {
+      position: relative;
+      z-index: 10;
+      background: var(--white);
+      border-radius: 28px;
+      padding: 44px 40px 36px;
+      max-width: 460px;
+      width: 90%;
+      box-shadow:
+        0 4px 6px var(--shadow),
+        0 20px 50px var(--shadow);
+      animation: cardIn 0.9s cubic-bezier(.22,.68,0,1.2) both;
+      text-align: center;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(40px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0)   scale(1);    }
+    }
+
+    /* ── Emoji icon ── */
+    .icon {
+      font-size: 52px;
+      margin-bottom: 16px;
+      display: block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1);    }
+      50%       { transform: scale(1.12); }
+    }
+
+    /* ── Heading ── */
+    .card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--pink-deep);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    /* ── Body text ── */
+    .card p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-mid);
+      margin-bottom: 18px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 50px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--pink-light), var(--pink-mid));
+      border-radius: 2px;
+      margin: 20px auto;
+    }
+
+    /* ── Question ── */
+    .question {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--pink-deep);
+      margin-bottom: 28px;
+    }
+
+    /* ── Buttons ── */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 13px 30px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.4px;
+    }
+
+    .btn:hover  { transform: scale(1.07); }
+    .btn:active { transform: scale(0.98); }
+
+    #btn-yes {
+      background: linear-gradient(135deg, var(--pink-mid), var(--pink-deep));
+      color: var(--white);
+      box-shadow: 0 6px 20px var(--shadow);
+    }
+
+    #btn-no {
+      position: fixed;
+      background: #f0f0f0;
+      color: #aaa;
+      box-shadow: none;
+      left: 60%;
+      top: 72%;
+      /* hidden from normal flow — positioned absolutely */
+    }
+
+    /* ── Thank-you state ── */
+    .thankyou-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--pink-deep);
+      margin-bottom: 20px;
+    }
+
+    .thankyou-body {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.9;
+      margin-bottom: 14px;
+    }
+
+    /* ── Floating hearts ── */
+    .heart {
+      position: fixed;
+      font-size: 22px;
+      pointer-events: none;
+      animation: heartFloat 4s ease-out forwards;
+      z-index: 999;
+      user-select: none;
+    }
+
+    @keyframes heartFloat {
+      0%   { opacity: 1; transform: translateY(0) scale(1);    }
+      50%  { opacity: 0.8; transform: translateY(-300px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-650px) scale(0.8); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .card { padding: 36px 24px 28px; }
+      .card h1, .thankyou-title { font-size: 1.6rem; }
+    }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      .icon, .heart, .petal { animation: none; }
+      .card { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Card -->
+  <div class="card" id="card">
+    <span class="icon">🌸</span>
+
+    <h1>Untuk Rei ❤️</h1>
+
+    <p>
+      I know I made mistakes,<br />
+      and I may have let you down.
+    </p>
+
+    <p>
+      I didn't mean to fall asleep,<br />
+      and if anything I did upset you —<br />
+      I'm truly, deeply sorry.
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="question">Do you still want to talk to me?</p>
+
+    <div class="btn-group">
+      <button class="btn" id="btn-yes">Yes ❤️</button>
+    </div>
+  </div>
+
+  <!-- "No" button lives outside card so it can roam freely -->
+  <button class="btn" id="btn-no">No 😒</button>
+
+
+  <script>
+    /* ── Petal rain ──────────────────────────────────── */
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      petal.textContent = '🌸';
+      petal.style.left     = Math.random() * window.innerWidth + 'px';
+      petal.style.fontSize = (Math.random() * 14 + 14) + 'px';
+      const dur            = Math.random() * 6 + 6;
+      petal.style.animationDuration = dur + 's';
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), dur * 1000);
+    }
+    setInterval(createPetal, 350);
+
+    /* ── "No" button escapes cursor ──────────────────── */
+    const noBtn  = document.getElementById('btn-no');
+    const yesBtn = document.getElementById('btn-yes');
+    const card   = document.getElementById('card');
+
+    function moveNo() {
+      const margin = 20;
+      const maxX   = window.innerWidth  - noBtn.offsetWidth  - margin;
+      const maxY   = window.innerHeight - noBtn.offsetHeight - margin;
+      noBtn.style.left = (Math.random() * (maxX - margin) + margin) + 'px';
+      noBtn.style.top  = (Math.random() * (maxY - margin) + margin) + 'px';
+    }
+
+    noBtn.addEventListener('mouseover', moveNo);
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNo();
+    }, { passive: false });
+
+    /* ── "Yes" → thank-you screen ────────────────────── */
+    yesBtn.addEventListener('click', showThankyou);
+    yesBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') showThankyou();
+    });
+
+    function showThankyou() {
+      noBtn.style.display = 'none';
+
+      card.innerHTML = `
+        <span class="icon">💖</span>
+        <h1 class="thankyou-title">Thank you,<br/>Em Yêu 💖</h1>
+        <p class="thankyou-body">
+          I'm so happy you still gave me a chance.<br/>
+          It truly means everything to me. ❤️
+        </p>
+        <p class="thankyou-body">
+          I promise I'll be better and will never<br/>
+          take your kindness for granted. 🌸
+        </p>
+      `;
+
+      /* burst of hearts */
+      for (let i = 0; i < 80; i++) {
+        setTimeout(createHeart, i * 60);
+      }
+    }
+
+    /* ── Floating hearts ─────────────────────────────── */
+    function createHeart() {
+      const heart       = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = ['❤️','🧡','💕','💗','💓'][Math.floor(Math.random() * 5)];
+      heart.style.left  = Math.random() * window.innerWidth + 'px';
+      heart.style.bottom = '-20px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4200);
+    }
+  </script>
+
+</body>
+</html>
